@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>65.0</apiVersion>
+    <environments>Default</environments>
+    <interviewLabel>Flow winter 26 {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Flow winter 26</label>
+    <loops>
+        <name>Loop_Account</name>
+        <label>Loop Account</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <collectionReference>Fech_Account</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Loop_Contact</targetReference>
+        </nextValueConnector>
+    </loops>
+    <loops>
+        <name>Loop_case</name>
+        <label>Loop case</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <collectionReference>Loop_Account.Cases</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <noMoreValuesConnector>
+            <targetReference>Loop_Opss</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <loops>
+        <name>Loop_Contact</name>
+        <label>Loop Contact</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <collectionReference>Loop_Account.Contacts</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <noMoreValuesConnector>
+            <targetReference>Loop_case</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <loops>
+        <name>Loop_Opss</name>
+        <label>Loop Oppss</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <collectionReference>Loop_Account.Opportunities</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <noMoreValuesConnector>
+            <targetReference>Loop_Account</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Fech_Account</name>
+        <label>Fech Account</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Loop_Account</targetReference>
+        </connector>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Account</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Name</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Fech_Account</targetReference>
+        </connector>
+    </start>
+    <status>Draft</status>
+</Flow>
